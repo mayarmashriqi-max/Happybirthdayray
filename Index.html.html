@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Ray 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+      background: #ffeaf4;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+      height: 100vh;
+    }
+
+    .page {
+      display: none;
+      padding: 40px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    /* Envelope */
+    .envelope {
+      margin-top: 100px;
+    }
+    .envelope button {
+      background: #f48fb1;
+      border: none;
+      padding: 20px 40px;
+      font-size: 18px;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Card */
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+    .card h1 {
+      color: #d81b60;
+      font-size: 2.5em;
+    }
+    .card p {
+      color: #555;
+      font-size: 1.2em;
+    }
+    .card button {
+      margin-top: 20px;
+      background: #f48fb1;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Letter */
+    .letter {
+      background: #fff0f6;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+      text-align: left;
+      line-height: 1.6;
+    }
+    .letter h2 {
+      text-align: center;
+      color: #c2185b;
+    }
+    .letter p {
+      font-size: 1.1em;
+      color: #333;
+    }
+
+    /* Floating hearts + sparkles */
+    .heart, .sparkle {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-110vh) scale(0.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background effects -->
+  <div id="effects"></div>
+
+  <!-- Page 1: Envelope -->
+  <div class="page active" id="page1">
+    <div class="envelope">
+      <button onclick="nextPage(2)">💌 Open</button>
+    </div>
+  </div>
+
+  <!-- Page 2: Birthday Card -->
+  <div class="page" id="page2">
+    <div class="card">
+      <h1>Happy Birthday Ray 🎂💖</h1>
+      <p>All my love, Mayar</p>
+      <button onclick="nextPage(3)">Read Your Letter</button>
+    </div>
+  </div>
+
+  <!-- Page 3: Romantic Letter -->
+  <div class="page" id="page3">
+    <div class="letter">
+      <h2>My Dearest Ray,</h2>
+      <p>
+        Happy birthday my love Ray! On this special day, I just want to remind you of how deeply you are loved. 
+        From the very first moment you entered my life, you changed it in the most beautiful way. You are my sunshine 
+        on cloudy days, my comfort when I feel low, and my greatest blessing every single day.
+      </p>
+      <p>
+        Every smile of yours makes my heart skip a beat. Every laugh of yours is the sweetest melody that I want to hear forever. 
+        You make the world brighter simply by being in it, and you make my world perfect simply by being mine.
+      </p>
+      <p>
+        I want you to know that no distance, no challenge, no obstacle could ever weaken the love I have for you. 
+        You are my safe place, my forever person, my everything. I promise to always stand by your side, to cheer you on, 
+        to lift you up, and to love you endlessly in every way possible.
+      </p>
+      <p>
+        Today, I celebrate you—your kindness, your strength, your heart, your soul. You are the most wonderful gift life has ever given me, 
+        and I am endlessly thankful that I get to love you and be loved by you.
+      </p>
+      <p>
+        So, happy birthday my love Ray. May your day be filled with joy, laughter, and all the love you deserve, 
+        not just today but for all the days of your life. You are my always, my forever, my dream come true.
+      </p>
+      <p>
+        With all my love, always and forever,  
+        <br>Mayar 💖
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function nextPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + num).classList.add('active');
+    }
+
+    // Floating effects generator
+    function createEffect() {
+      const effects = document.getElementById("effects");
+      const element = document.createElement("div");
+      const isHeart = Math.random() > 0.5;
+      element.className = isHeart ? "heart" : "sparkle";
+      element.textContent = isHeart ? "💖" : "✨";
+      element.style.left = Math.random() * 100 + "vw";
+      element.style.fontSize = (Math.random() * 20 + 15) + "px";
+      element.style.animationDuration = (Math.random() * 4 + 4) + "s";
+      effects.appendChild(element);
+
+      setTimeout(() => element.remove(), 6000);
+    }
+
+    setInterval(createEffect, 500);
+  </script>
+
+</body>
+</html>
